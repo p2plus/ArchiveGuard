@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ArchiveGuard P1: inspect one explicitly selected MP4/MOV and same-path backups."""
+"""Check one video and its matching backup paths."""
 from __future__ import annotations
 
 import argparse
@@ -15,11 +15,10 @@ import tempfile
 
 EXTENSIONS = {".mp4", ".mov"}
 NOTE = "Decodable candidate, not proven identity, integrity against an original, or restorable backup."
-VERSION = "0.1.0-pilot"
+VERSION = "0.1.0"
 
 
 def parts(relative: str) -> tuple[str, ...]:
-    # The explicit path only, never relative traversal or a glob.
     if not relative or "\x00" in relative or "\\" in relative:
         raise ValueError("Provide a non-empty POSIX relative path")
     split = tuple(relative.split("/"))
@@ -34,7 +33,7 @@ def close(fd: int | None) -> None:
 
 
 def open_regular(root: str | Path, relative: tuple[str, ...]) -> int:
-    """Open via directory descriptors so a link swap can't redirect the decode."""
+    """Open through directory descriptors, without following symlinks."""
     directory = os.path.abspath(os.fspath(root))
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     fd = os.open("/", flags)
@@ -43,7 +42,7 @@ def open_regular(root: str | Path, relative: tuple[str, ...]) -> int:
             following = os.open(component, flags, dir_fd=fd)
             os.close(fd)
             fd = following
-        # O_NONBLOCK prevents waiting on a FIFO before the regular-file check.
+        # Don't block when a regular-file path is replaced by a FIFO.
         return os.open(relative[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=fd)
     finally:
         os.close(fd)
@@ -54,11 +53,11 @@ def identity(st: os.stat_result) -> tuple[int, ...]:
 
 
 def decode(fd: int, timeout: float) -> tuple[bool, str, int]:
-    """Decode all actual video and audio streams; never request network or external tracks."""
+    """Decode video and audio streams from the open file descriptor."""
     exe = shutil.which("ffmpeg")
     if not exe:
         raise FileNotFoundError("FFmpeg not available")
-    # Pass a pinned descriptor. Force the MOV/MP4 demuxer and disallow external tracks.
+    # Force the container and disable external track references.
     cmd = [
         exe, "-nostdin", "-hide_banner", "-v", "error", "-xerror",
         "-err_detect", "explode", "-protocol_whitelist", "file",
@@ -96,7 +95,7 @@ def inspect(root: str | Path, relative: tuple[str, ...], timeout: float) -> dict
         return {**report, "status": "missing"}
     except OSError as exc:
         close(fd)
-        # ENOTDIR includes an unsafe intermediate symlink or non-directory component.
+        # A symlink in an intermediate component can return ENOTDIR.
         return {**report, "status": "unsafe_path" if exc.errno in {errno.ELOOP, errno.ENOTDIR} else "unreadable",
                 "diagnostic": exc.strerror or str(exc)}
     try:
@@ -109,7 +108,7 @@ def inspect(root: str | Path, relative: tuple[str, ...], timeout: float) -> dict
         except OSError as exc:
             status = "tool_error"
             report["diagnostic"] = str(exc)
-        # Report indeterminate instead of marking a changing or replaced file as a candidate.
+        # Don't accept a moving target.
         verify = None
         try:
             verify = open_regular(root, relative)
@@ -156,7 +155,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=120, help="Per file decode timeout in seconds")
     args = parser.parse_args()
     if not hasattr(os, "O_NOFOLLOW") or not hasattr(os,"O_DIRECTORY"):
-        parser.error("This pilot requires a POSIX platform with no-follow descriptors")
+        parser.error("Requires a POSIX platform with no-follow descriptors")
     if not shutil.which("ffmpeg"):
         parser.error("FFmpeg must already be locally available")
     try:
@@ -164,7 +163,7 @@ def main() -> int:
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0  # Successful reporting, not proof of media integrity.
+    return 0
 
 
 if __name__ == "__main__":

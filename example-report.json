@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-pilot",
+  "version": "0.1.0",
   "relative": "media/clip.mp4",
   "current": {
     "root": "current",
@@ -7,7 +7,7 @@
     "size_bytes": 49915,
     "mtime_ns": 1000000200000000000,
     "decoded_frames": 12,
-    "diagnostic": "[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x557928c5d6c0] corrupt input packet in stream 0\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x557928c5d6c0] Task finished with error code: -1094995529 (Invalid data found when processing input)\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x557928c5d6c0] Terminating thread with return code -1094995529 (Invalid data found when processing input)",
+    "diagnostic": "[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55fd49cbf6c0] corrupt input packet in stream 0\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55fd49cbf6c0] Task finished with error code: -1094995529 (Invalid data found when processing input)\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55fd49cbf6c0] Terminating thread with return code -1094995529 (Invalid data found when processing input)",
     "status": "decode_failed"
   },
   "backups": [
@@ -17,7 +17,7 @@
       "size_bytes": 70714,
       "mtime_ns": 1000000100000000000,
       "decoded_frames": 19,
-      "diagnostic": "[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55cf4a53f6c0] corrupt input packet in stream 0\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55cf4a53f6c0] Task finished with error code: -1094995529 (Invalid data found when processing input)\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55cf4a53f6c0] Terminating thread with return code -1094995529 (Invalid data found when processing input)",
+      "diagnostic": "[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55c2b363f6c0] corrupt input packet in stream 0\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55c2b363f6c0] Task finished with error code: -1094995529 (Invalid data found when processing input)\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55c2b363f6c0] Terminating thread with return code -1094995529 (Invalid data found when processing input)",
       "status": "decode_failed"
     },
     {
