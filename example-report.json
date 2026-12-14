@@ -1,0 +1,45 @@
+{
+  "version": "0.1.0-pilot",
+  "relative": "media/clip.mp4",
+  "current": {
+    "root": "current",
+    "relative": "media/clip.mp4",
+    "size_bytes": 49915,
+    "mtime_ns": 1000000200000000000,
+    "decoded_frames": 12,
+    "diagnostic": "[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x557928c5d6c0] corrupt input packet in stream 0\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x557928c5d6c0] Task finished with error code: -1094995529 (Invalid data found when processing input)\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x557928c5d6c0] Terminating thread with return code -1094995529 (Invalid data found when processing input)",
+    "status": "decode_failed"
+  },
+  "backups": [
+    {
+      "root": "backup-new",
+      "relative": "media/clip.mp4",
+      "size_bytes": 70714,
+      "mtime_ns": 1000000100000000000,
+      "decoded_frames": 19,
+      "diagnostic": "[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55cf4a53f6c0] corrupt input packet in stream 0\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55cf4a53f6c0] Task finished with error code: -1094995529 (Invalid data found when processing input)\n[in#0/mov,mp4,m4a,3gp,3g2,mj2 @ 0x55cf4a53f6c0] Terminating thread with return code -1094995529 (Invalid data found when processing input)",
+      "status": "decode_failed"
+    },
+    {
+      "root": "backup-old",
+      "relative": "media/clip.mp4",
+      "size_bytes": 83193,
+      "mtime_ns": 1000000000000000000,
+      "decoded_frames": 24,
+      "diagnostic": "",
+      "status": "decodable"
+    }
+  ],
+  "candidates": [
+    {
+      "root": "backup-old",
+      "relative": "media/clip.mp4",
+      "size_bytes": 83193,
+      "mtime_ns": 1000000000000000000,
+      "decoded_frames": 24,
+      "diagnostic": "",
+      "status": "decodable"
+    }
+  ],
+  "interpretation": "Decodable candidate, not proven identity, integrity against an original, or restorable backup."
+}
