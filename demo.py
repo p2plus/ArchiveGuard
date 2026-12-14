@@ -1,4 +1,4 @@
-"""Generate temporary synthetic media and print a real ArchiveGuard report."""
+"""Run a demo with temporary test videos."""
 from pathlib import Path
 import tempfile
 import json
@@ -21,7 +21,7 @@ def main():
         for p,t in zip(files,(1000000200,1000000100,1000000000)):
             os.utime(p,(t,t))
         result=check(roots[0],roots[1:],relative,10)
-        # Portable example report: replace the transient absolute fixture roots only.
+        # Keep the report independent of the temp directory.
         for item in [result["current"],*result["backups"],*result["candidates"]]:
             item["root"]=Path(item["root"]).name
         print(json.dumps(result,indent=2,ensure_ascii=False))
